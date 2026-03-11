@@ -496,7 +496,7 @@ class CareerCompassIndia {
 
     setupEventListeners() {
         document.getElementById('start-discovery')?.addEventListener('click', () => this.startAssessment());
-        document.getElementById('start-discovery-bottom')?.addEventListener('click', () => this.startAssessment());
+        document.getElementById('exit-assessment')?.addEventListener('click', () => this.exitToHome());
         document.getElementById('prev-btn')?.addEventListener('click', () => this.previousQuestion());
         document.getElementById('next-btn')?.addEventListener('click', () => this.nextQuestion());
         document.getElementById('view-results-btn')?.addEventListener('click', () => this.showDashboard());
@@ -511,6 +511,13 @@ class CareerCompassIndia {
         document.querySelectorAll('.view-tab').forEach(tab => {
             tab.addEventListener('click', (e) => this.switchView(e.target.dataset.view));
         });
+    }
+
+    exitToHome() {
+        if (confirm('Are you sure you want to exit? Your progress will be saved.')) {
+            this.saveProgress();
+            this.showScreen('landing-screen');
+        }
     }
 
     startAssessment() {
