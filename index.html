@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Career Test - Discover Your Ideal Career Path</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="simple-header">
+                <div class="logo-simple">
+                    <span class="logo-icon">🎯</span>
+                    <span class="logo-text">Career Compass</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Landing Page -->
+            <div id="landing-screen" class="screen active">
+                <div class="landing-content">
+                    <!-- Hero Section -->
+                    <div class="hero-main">
+                        <h1 class="hero-heading">Free Career Discovery Test</h1>
+                        <p class="hero-subheading">It takes less than 10 minutes to discover your ideal career path and the reasons behind your career preferences. Get a detailed report customized for you!</p>
+                        
+                        <button id="start-discovery" class="btn-hero-main">
+                            Take Your Test
+                        </button>
+                        
+                        <p class="hero-note">✓ No login required  •  ✓ Completely free  •  ✓ Instant results</p>
+                    </div>
+
+                    <!-- How It Works Section -->
+                    <div class="how-it-works">
+                        <h2 class="section-heading">Discover Your Journey: How It Works</h2>
+                        
+                        <div class="steps-container">
+                            <div class="step-item">
+                                <div class="step-icon">📝</div>
+                                <h3 class="step-title">Take The Test</h3>
+                                <p class="step-description">Answer a series of guided questions to help define your career interests and discover your preferences.</p>
+                            </div>
+                            
+                            <div class="step-item">
+                                <div class="step-icon">📊</div>
+                                <h3 class="step-title">Get Your Results</h3>
+                                <p class="step-description">Receive a detailed report with insights into your strengths, ideal career paths, and unique characteristics.</p>
+                            </div>
+                            
+                            <div class="step-item">
+                                <div class="step-icon">🎯</div>
+                                <h3 class="step-title">Explore & Grow</h3>
+                                <p class="step-description">Use your personalized results to enhance your career planning, make informed decisions, and achieve your goals.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefits Section -->
+                    <div class="benefits-section">
+                        <h2 class="section-heading">Discover The Power of Career Clarity</h2>
+                        <p class="benefits-subtitle">Personalized insights designed for the Indian education system including JEE, NEET, IIT, IIM, and UPSC pathways</p>
+                        
+                        <div class="benefits-grid">
+                            <div class="benefit-card">
+                                <div class="benefit-icon">🎓</div>
+                                <h4>Indian Education Context</h4>
+                                <p>CBSE, ICSE, State boards and competitive exams</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">💰</div>
+                                <h4>Financial Planning</h4>
+                                <p>Cost analysis and economic considerations</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">📈</div>
+                                <h4>Career Roadmap</h4>
+                                <p>Step-by-step plan to reach your goals</p>
+                            </div>
+                            <div class="benefit-card">
+                                <div class="benefit-icon">💡</div>
+                                <h4>Skill Development</h4>
+                                <p>Identify gaps and growth opportunities</p>
+                            </div>
+                        </div>
+                        
+                        <div class="cta-bottom">
+                            <button id="start-discovery-bottom" class="btn-hero-main">
+                                Let's Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questionnaire Screen -->
+            <div id="questionnaire-screen" class="screen">
+                <div class="question-progress">
+                    <div class="progress-header">
+                        <div class="progress-stage">
+                            <span id="stage-indicator">Foundation Building</span>
+                            <span id="stage-emoji">🏗️</span>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="question-counter">Question 1 of 25</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-header">
+                        <h2 id="question-title">Loading question...</h2>
+                        <p id="question-subtitle"></p>
+                    </div>
+                    
+                    <div id="question-options" class="question-options">
+                        <!-- Dynamic options will be inserted here -->
+                    </div>
+
+                    <div class="question-footer">
+                        <button id="prev-btn" class="btn btn-ghost" disabled>
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button id="next-btn" class="btn btn-primary" disabled>
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Analysis Screen -->
+            <div id="analysis-screen" class="screen">
+                <div class="analysis-content">
+                    <div class="analysis-animation">
+                        <div class="brain-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="analysis-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <h2>Analyzing Your Profile...</h2>
+                    <div class="analysis-steps">
+                        <div class="analysis-step active" id="step1">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Processing personality traits</span>
+                        </div>
+                        <div class="analysis-step" id="step2">
+                            <i class="fas fa-circle"></i>
+                            <span>Mapping skills and interests</span>
+                        </div>
+                        <div class="analysis-step" id="step3">
+                            <i class="fas fa-circle"></i>
+                            <span>Matching career paths</span>
+                        </div>
+                        <div class="analysis-step" id="step4">
+                            <i class="fas fa-circle"></i>
+                            <span>Generating personalized roadmap</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Archetype Reveal -->
+            <div id="archetype-screen" class="screen">
+                <div class="archetype-reveal">
+                    <div class="archetype-animation">
+                        <div class="archetype-icon" id="archetype-icon">✨</div>
+                    </div>
+                    <h2>Your Career Archetype</h2>
+                    <h1 id="archetype-name" class="archetype-name">The Analytical Builder</h1>
+                    <p id="archetype-description" class="archetype-description">
+                        You combine logical problem-solving with a passion for creating tangible solutions.
+                    </p>
+                    <div class="archetype-traits" id="archetype-traits">
+                        <!-- Dynamic traits -->
+                    </div>
+                    <button id="view-results-btn" class="btn btn-primary btn-large">
+                        View Your Career Dashboard <i class="fas fa-chart-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Screen -->
+            <div id="dashboard-screen" class="screen">
+                <div class="dashboard-container">
+                    <div class="dashboard-header">
+                        <div class="user-greeting">
+                            <h2>Your Career Discovery Dashboard</h2>
+                            <p id="archetype-badge" class="archetype-badge">🎯 The Analytical Builder</p>
+                        </div>
+                        <div class="dashboard-actions">
+                            <button id="parent-mode-btn" class="btn btn-secondary">
+                                <i class="fas fa-users"></i> Parent View
+                            </button>
+                            <button id="download-report-btn" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Download Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Career Matches Card -->
+                        <div class="dashboard-card card-full">
+                            <h3><i class="fas fa-trophy"></i> Your Top Career Matches</h3>
+                            <div id="career-matches" class="career-matches-grid">
+                                <!-- Dynamic career cards -->
+                            </div>
+                        </div>
+
+                        <!-- Personality Chart Card -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-user-circle"></i> Personality Profile</h3>
+                            <canvas id="personalityChart"></canvas>
+                        </div>
+
+                        <!-- Skills Chart Card -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-chart-radar"></i> Skills Analysis</h3>
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+
+                        <!-- Interest Heatmap Card -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-fire"></i> Interest Areas</h3>
+                            <div id="interestHeatmap" class="interest-heatmap">
+                                <!-- Dynamic interest bars -->
+                            </div>
+                        </div>
+
+                        <!-- Career Readiness Card -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-gauge-high"></i> Career Readiness</h3>
+                            <div id="readinessGauge" class="readiness-gauge">
+                                <!-- Dynamic readiness score -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="view-selector">
+                        <button class="view-tab active" data-view="matches">Career Matches</button>
+                        <button class="view-tab" data-view="roadmap">Roadmaps</button>
+                        <button class="view-tab" data-view="skillgap">Skill Gap</button>
+                        <button class="view-tab" data-view="simulation">Career Simulator</button>
+                    </div>
+
+                    <!-- Career Details View -->
+                    <div id="matches-view" class="detail-view active">
+                        <div id="detailed-careers" class="detailed-careers">
+                            <!-- Detailed career information -->
+                        </div>
+                    </div>
+
+                    <!-- Roadmap View -->
+                    <div id="roadmap-view" class="detail-view">
+                        <div id="career-roadmaps" class="career-roadmaps">
+                            <!-- Interactive roadmaps -->
+                        </div>
+                    </div>
+
+                    <!-- Skill Gap Analysis View -->
+                    <div id="skillgap-view" class="detail-view">
+                        <div class="skill-gap-container">
+                            <h2>Close the Gap to Your Dream Career</h2>
+                            <div id="skill-gap-analysis">
+                                <!-- Dynamic skill gap analysis -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Simulation View -->
+                    <div id="simulation-view" class="detail-view">
+                        <div class="simulation-container">
+                            <h2>Career Path Simulator</h2>
+                            <p class="simulation-desc">Explore "What if?" scenarios and see how they change your career trajectory</p>
+                            <div class="simulation-controls">
+                                <div class="simulation-option">
+                                    <label>What if I...</label>
+                                    <select id="simulation-scenario" class="simulation-select">
+                                        <option value="learn_coding">Learn coding/programming</option>
+                                        <option value="study_abroad">Study abroad</option>
+                                        <option value="mba">Pursue an MBA</option>
+                                        <option value="startup">Start a business</option>
+                                        <option value="govt_job">Prepare for government jobs</option>
+                                        <option value="upskill_data">Learn data science</option>
+                                    </select>
+                                </div>
+                                <button id="run-simulation-btn" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Run Simulation
+                                </button>
+                            </div>
+                            <div id="simulation-results" class="simulation-results">
+                                <!-- Dynamic simulation results -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parent Mode View (Hidden by default) -->
+                    <div id="parent-view" class="detail-view parent-mode">
+                        <div class="parent-mode-header">
+                            <h2>👨‍👩‍👧 Parent's Guide to Your Child's Career Path</h2>
+                            <button id="close-parent-mode" class="btn btn-ghost">
+                                <i class="fas fa-times"></i> Close Parent View
+                            </button>
+                        </div>
+                        <div id="parent-content" class="parent-content">
+                            <!-- Parent-friendly career explanations -->
+                        </div>
+                    </div>
+
+                    <div class="action-footer">
+                        <button id="restart-assessment" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Start New Assessment
+                        </button>
+                        <button id="save-progress" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save My Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Celebration Overlay -->
+        <div id="celebration-overlay" class="celebration-overlay">
+            <div class="confetti"></div>
+            <div class="celebration-message">
+                <div class="celebration-icon">🎉</div>
+                <h2>Assessment Complete!</h2>
+                <p>Preparing your personalized career insights...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="career-advisor-india.js"></script>
+</body>
+</html>
